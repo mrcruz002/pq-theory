@@ -1,0 +1,64 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2/T5.4: RS(41,3) exact list 24 at agreement 7 below Johnson (49<82), agreement-8 list empty, 24-to-0 cliff",
+  "claim": "SummitT52RS41.result proves a finite beyond-Johnson list-size certificate on Summit rungs T5.2 (beyond-Johnson list size) and T5.4 (finite counterexample certificate) for the full-domain Reed-Solomon code RS(41,3) over F_41 (evaluations of degree-at-most-2 polynomials on all 41 coordinates, coefficients normalized in 0..40). For the explicit received word [37, 14, 12, 28, 11, 8, 23, 26, 15, 11, 36, 11, 21, 16, 25, 29, 29, 17, 3, 3, 2, 15, 1, 19, 4, 35, 10, 40, 1, 3, 24, 14, 23, 12, 23, 8, 0, 14, 21, 33, 29], packed one byte per coordinate in `word`, the theorem proves 7^2 = 49 < 82 = 41*2 = n*(k-1) (agreement 7 strictly below the Johnson threshold; agreement 8 is also below it, 64 < 82) and listCounts = (24, 0): exactly 24 normalized quadratics a + b*x + c*x^2 agree with the word in at least 7 coordinates and no normalized quadratic agrees in 8 or more, so maximum agreement is exactly 7, the agreement-7 list has 24 members, and the agreement-8 list is empty, a one-step 24-to-0 cliff entirely below Johnson. The 24 members are (3,29,39), (4,37,4), (7,40,34), (9,13,33), (9,15,20), (9,31,18), (11,14,33), (13,40,36), (14,24,27), (14,25,23), (16,13,40), (17,9,29), (17,13,7), (18,39,13), (21,18,22), (26,5,35), (27,12,28), (33,7,13), (33,13,25), (35,7,3), (37,1,26), (37,8,10), (37,28,20), (40,38,6). The proof is one kernel decide over all 41^3 = 68921 normalized triples using byte-packed evaluation vectors with fieldwise mod-41 stepping by the constant, x, and x^2 vectors. Self-contained core Lean, imports [].",
+  "novelty": "Checked 2026-12-13 against pq-theory PRs (open and closed): zero hits for 'RS(41,3)'; no merged research file for RS(41,3). Credited nearest records: PR #108 exact agreement-6 list of 13 for RS(19,3) below Johnson (36<38) with agreement-8 empty, and the merged RS(23,3) certificate with exact agreement-6 list of 19 below Johnson (36<46) and agreement-7 empty, where agreement 7 is already above Johnson (49>46). Open, unmerged neighbours disclosed: PR #521 RS(29,3) list 32 at agreement 6, PR #476 RS(37,3) list 13 at agreement 8, PR #387 RS(17,3) list 24 at agreement 5. New here: the explicit F_41 received word, its exact agreement-7 list of 24 quadratics, and the empty agreement-8 list, so the whole 24-to-0 cliff sits below the Johnson threshold (49<82 and 64<82) at dimension 3 over F_41, a parameter point and agreement level not covered by the credited certificates.",
+  "prior_art": [
+    {
+      "reference": "pq-theory credited PR #108: Summit T5.2/T5.4: RS(19,3) exact list 13 at agreement 6 below Johnson (36<38), agreement-8 list empty",
+      "relationship": "Closest credited dimension-3 cliff: exact below-Johnson agreement-6 list of 13 over F_19. This certificate is over F_41 at agreement 7 with exact list 24 and empty agreement-8 list, both levels below Johnson (49<82, 64<82)."
+    },
+    {
+      "reference": "pq-theory merged research file t5-2-rs23-list19-below-johnson-cliff: RS(23,3) exact list 19 at agreement 6 below Johnson (36<46), agreement-7 list empty",
+      "relationship": "Credited RS(23,3) cliff whose empty level, agreement 7, is above Johnson (49>46). Here the maximum agreement is 7 and the empty agreement-8 level is still below Johnson (64<82), at the larger field F_41 with list 24."
+    },
+    {
+      "reference": "pq-theory open PR #521: Summit T5.2/T5.4: RS(29,3) exact list 32 at agreement 6 below Johnson (36<58), agreement-7 list empty, 32-to-0 cliff",
+      "relationship": "Open and unmerged at submission time; disclosed for honesty. It is a different field and agreement level (F_29, agreement 6, list 32) and does not contain the F_41 word or its agreement-7 list of 24."
+    },
+    {
+      "reference": "pq-theory open PR #476: T5.2/T5.4 RS(37,3) exact list 13 at agreement 8 below Johnson, agreement 9 empty",
+      "relationship": "Open and unmerged at submission time; disclosed for honesty. Different field, agreement level and list size (F_37, agreement 8, list 13, empty level above Johnson since 81>74)."
+    },
+    {
+      "reference": "pq-theory open PR #387: Summit T5.2/T5.4: RS(17,3) exact list 24 at agreement 5 below Johnson (25<34), agreement-6 list empty, 24-to-0 cliff",
+      "relationship": "Open and unmerged at submission time; same list size 24 but at agreement 5 over F_17. This certificate has list 24 at the higher agreement 7 over F_41 with empty agreement-8 list."
+    }
+  ],
+  "research_direction": "Summit T5.2/T5.4 RS(41,3) list-24 below-Johnson cliff certificate",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://eccc.weizmann.ac.il/eccc-reports/2020/TR20-083/",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Defines the Reed-Solomon proximity-gap, list-decoding, and Johnson-regime setting; agreement 7 for RS(41,3) sits strictly below the Johnson threshold since 7^2 = 49 < 82 = 41*2, and the exact list size there is the T5.2 beyond-Johnson quantity.",
+        "priority_evidence": "ECCC TR20-083, 2020."
+      }
+    ],
+    "discovery_basis": "The received word and its 24 agreement-7 quadratics were verified in Python by exhaustive enumeration of all 41^3 = 68921 normalized quadratics (agreement histogram: 25089 at 0, 25561 at 1, 12855 at 2, 4244 at 3, 999 at 4, 140 at 5, 9 at 6, 24 at 7, 0 at 8 or more) before formalizing. Duplication check on 2026-12-13: GitHub search for RS(41,3) in MuncleUscles/pq-theory returned zero hits, and the merged research tree has no RS(41,3) file. The Lean proof rechecks the exact list sizes by one kernel decide over byte-packed evaluation vectors."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-2-rs41-list24-below-johnson-cliff.json",
+    "reproduce": "pnp check research/submissions/t5-2-rs41-list24-below-johnson-cliff.json --lean under Policy v7; locally the artifact source compiles with Lean 4.36.0 --trust=0 -DwarningAsError=true, imports [], one kernel decide over 68921 normalized triples with byte-packed evaluation vectors (about one minute locally)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x99bc37f18A72cE295506c43a812eF2cb1F2AF697",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: exhaustive Python verification over all 68921 normalized quadratics, duplication check against pq-theory PRs and the merged research tree, and authoring of the self-contained Lean formalization and this record."
+  },
+  "limitations": "Scope is one finite instance: full-domain RS(41,3) over F_41 and one explicit received word. It does not prove a general below-Johnson list-size bound, a maximum list size over all received words for these parameters, or any WHIR/FRI soundness statement. Exactness is the kernel decide enumeration over all 68921 normalized coefficient triples via byte-packed evaluation vectors; agreements 7 and 8 are both below Johnson (49<82 and 64<82), so the 24-to-0 cliff lies entirely below the Johnson threshold."
+}
